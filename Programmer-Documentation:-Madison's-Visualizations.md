@@ -216,7 +216,7 @@ There are many different ways co-occurrence could be measured. Here are three th
 
 2. **+1 each time both topic A and topic B have x amount of words in the same document.** This is an attempt to fix the problems in 1 above. However, it does not measure true co-occurrence, and topics with smaller numbers are left out. Also, the x changes for each dataset. (This is what `cutoff` was used for.) If this becomes the chosen method, I believe another control would have to be added to change x so that the graph makes sense for each new dataset.
 
-3. **+1 each time a word (token) in topic A appears in the same document as a word (token) in topic B.** This is my favorite method because it works fairly well for all datasets I've tried. However, each topic gets huge co-occurrence values, and there are rarely any cells left blank (but these are not necessarily cons).
+3. **+1 each time a word (token) in topic A appears in the same document as a word (token) in topic B.** This is my favorite method because it works fairly well for all datasets I've tried. However, in datasets with long documents, each topic gets huge co-occurrence values, and there are rarely any cells left blank (but these are not necessarily cons).
 
 ### Other Notes
 
