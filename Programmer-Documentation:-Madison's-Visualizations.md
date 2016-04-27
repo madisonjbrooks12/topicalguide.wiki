@@ -85,7 +85,8 @@ Here is the actual code for populating and sorting the `totalData` object:
         }
         for (var key in documents) {
             for (var j = 0; j < Object.keys(analysis.topics).length; j++) {
-                if (documents[key] !== undefined && documents[key].topics[j] !== undefined) {
+                if (documents[key] !== undefined && documents[key].topics[j] 
+                      !== undefined) {
                     var docObj = {};
                     docObj.name = key;
                     docObj.size = documents[key].topics[j];
@@ -129,12 +130,14 @@ Here is the actual code for populating and sorting the `percentageData` object:
         }
         for (var key in documents) {
             for (var j = 0; j < Object.keys(analysis.topics).length; j++) {
-                if (documents[key] !== undefined && documents[key].topics[j] !== undefined) {
+                if (documents[key] !== undefined && documents[key].topics[j] 
+                      !== undefined) {
                     var docObj = {};
                     docObj.name = key;
                     docObj.size = documents[key].topics[j];
                     newdata.children[j].children.push(docObj);
-                    newdata.children[j].percentage += (docObj.size / documents[key].metrics["Token Count"]);
+                    newdata.children[j].percentage += (docObj.size / 
+                      documents[key].metrics["Token Count"]);
                 }
             }
         }
@@ -230,3 +233,4 @@ There are many different ways co-occurrence could be measured. Here are three th
 - The method for determining co-occurrence should work well for all types of datasets.
 - The matrix should be moved to the left more reasonably.
 - Instructions should be put in `renderHelpAsHtml()`.
+- The CSS should be written such that the topic titles do not get cut off (or are rationally cut off with an ellipsis or something) no matter what the titles are. (Currently, it is hard-coded for the specific dataset.)
