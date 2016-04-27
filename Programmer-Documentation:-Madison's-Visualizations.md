@@ -142,7 +142,8 @@ Here is the actual code for populating and sorting the `percentageData` object:
             }
         }
         for (var k = 0; k < Object.keys(newdata.children).length; k++) {
-            newdata.children[k].percentage = newdata.children[k].percentage / Object.keys(documents).length;
+            newdata.children[k].percentage = newdata.children[k].percentage / 
+              Object.keys(documents).length;
         }
         return newdata;
     })();
