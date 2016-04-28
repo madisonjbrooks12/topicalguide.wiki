@@ -166,7 +166,6 @@ Here is the actual code for populating and sorting the `percentageData` object:
 
 - Topic circles’ sizes should represent topic prominence (numbers should not be needed).
 - When zoomed in to a blue topic circle, clicking on the topic circle should zoom out (as well as clicking the outermost teal circle).
-- Controls should not go over the circle when the screen is re-sized; they should move above the circle.
 
 ## Visualization 2: Co-Occurrence
 
