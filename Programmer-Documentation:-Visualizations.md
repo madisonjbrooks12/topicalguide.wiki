@@ -232,6 +232,5 @@ Currently, the JavaScript implements the third algorithm, but I am not totally c
 
 - Similar topics should be grouped with the same color.
 - The method for determining co-occurrence should work well for all types of datasets.
-- Instructions should be put in `renderHelpAsHtml()`.
 - The CSS should be written such that the topic titles do not get cut off (or are rationally cut off with an ellipsis or something) no matter what the titles are. (Currently, it is hard-coded for the specific dataset.)
 - The controls should be decoupled from the chart and their behavior should be written in `renderControls()`.
