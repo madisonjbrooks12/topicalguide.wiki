@@ -221,6 +221,8 @@ There are many different ways co-occurrence could be measured. Here are three th
 
 3. **+1 each time a word (token) in topic A appears in the same document as a word (token) in topic B.** This is my favorite method because it works fairly well for all datasets I've tried. However, in datasets with long documents, each topic gets huge co-occurrence values, and there are rarely any cells left blank (but these are not necessarily cons).
 
+Currently, the JavaScript implements the third algorithm, but I am not totally convinced that this is the perfect way to measure co-occurrence.
+
 ### Other Notes
 
 - I believe this visualization would be most useful for datasets with small document sizes (like tweets). 
