@@ -232,6 +232,5 @@ There are many different ways co-occurrence could be measured. Here are three th
 - Controls should appear to the right side of the matrix when the screen is large enough, and they should appear above the matrix when the screen is smaller.
 - Similar topics should be grouped with the same color.
 - The method for determining co-occurrence should work well for all types of datasets.
-- The matrix should be moved to the left more reasonably.
 - Instructions should be put in `renderHelpAsHtml()`.
 - The CSS should be written such that the topic titles do not get cut off (or are rationally cut off with an ellipsis or something) no matter what the titles are. (Currently, it is hard-coded for the specific dataset.)
