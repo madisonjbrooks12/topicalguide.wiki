@@ -225,12 +225,12 @@ Currently, the JavaScript implements the third algorithm, but I am not totally c
 
 ### Other Notes
 
-- I believe this visualization would be most useful for datasets with small document sizes (like tweets). 
+- I believe this visualization would be most useful for datasets with small document sizes (like tweets or small paragraphs). 
 - I have not yet found a good way to group the topics (for the "Cluster" ordering). This is partly because the analysis info that can be accessed by the visualizations does not include words in the topics, only the top 4 words.
 
 ### To-Do
 
 - Similar topics should be grouped with the same color.
 - The method for determining co-occurrence should work well for all types of datasets.
-- The CSS should be written such that the topic titles do not get cut off (or are rationally cut off with an ellipsis or something) no matter what the titles are. (Currently, it is hard-coded for the specific dataset.)
+- The CSS should be written such that the topic titles do not get cut off (or are rationally cut off with an ellipsis or something) no matter what the titles are. (Currently, long titles are cut off with an ellipsis, but users have no way of seeing the whole title.) No matter the solution, the user should have some way of seeing the entire title of the topic.
 - The controls should be decoupled from the chart and their behavior should be written in `renderControls()`.
