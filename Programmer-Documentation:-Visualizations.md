@@ -161,6 +161,7 @@ Here is the actual code for populating and sorting the `percentageData` object:
 
 - I think "Document Token Requirement" will be confusing wording for users. "Document Word Requirement" is not much better. It would be good if a better title could be found for this control. It might even be worth it to change it to "Documents Shown Per Topic" and just put a set number of white circles within each topic circle (up to the number of documents that actually contain that topic).
 - Right now, the size of the outer circles does not correspond to the prevalence of the topics, but it should. Currently, they just become big enough to fit the document circles within them. The document circles' sizes correspond to how many tokens they have that correspond to the topic whose circle they are in. Their sizes are relative to ALL of the white circles in the entire visualization. The document (white) circles' sizes should instead be made relative only to the other document circles in their topic circle, and the topic circles's sizes should be made relative to all of the other topic circles. In other words, the document circles are controlling the sizes of the outer circles, when it should be the other way around.
+- When zoomed in to a topic circle, it might be considerate to place the title of the topic somewhere visible (above the circle or something similar).
 
 ### To-Do
 
