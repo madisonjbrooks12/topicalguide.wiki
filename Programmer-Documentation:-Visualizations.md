@@ -166,7 +166,7 @@ Here is the actual code for populating and sorting the `percentageData` object:
 
 ### To-Do
 
-- Topic circles’ sizes should represent topic prominence (numbers should not be needed).
+- **Topic circles’ sizes should represent topic prominence (numbers should not be needed).**
 - "Document Token Requirement" wording should be rethought
 - The title of the topic should be placed visibly when zoomed in to a topic circle.
 - Sliders should replace the drop-down menus in Controls.
@@ -235,6 +235,6 @@ Currently, the JavaScript implements the third algorithm, but I am not totally c
 ### To-Do
 
 - Similar topics should be grouped with the same color.
-- The method for determining co-occurrence should work well for all types of datasets.
-- The CSS should be written such that the topic titles do not get cut off (or are rationally cut off with an ellipsis or something) no matter what the titles are. (Currently, long titles are cut off with an ellipsis, but users have no way of seeing the whole title.) No matter the solution, the user should have some way of seeing the entire title of the topic.
+- **The method for determining co-occurrence should work well for all types of datasets.**
+- **The CSS should be written such that the topic titles do not get cut off (or are rationally cut off with an ellipsis or something) no matter what the titles are.** (Currently, long titles are cut off with an ellipsis, but users have no way of seeing the whole title.) No matter the solution, the user should have some way of seeing the entire title of the topic.
 - The controls should be decoupled from the chart and their behavior should be written in `renderControls()`.
