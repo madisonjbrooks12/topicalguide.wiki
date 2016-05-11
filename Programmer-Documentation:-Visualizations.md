@@ -167,7 +167,9 @@ Here is the actual code for populating and sorting the `percentageData` object:
 ### To-Do
 
 - Topic circles’ sizes should represent topic prominence (numbers should not be needed).
-- When zoomed in to a blue topic circle, clicking on the topic circle should zoom out (as well as clicking the outermost teal circle).
+- "Document Token Requirement" wording should be rethought
+- The title of the topic should be placed visibly when zoomed in to a topic circle.
+- Sliders should replace the drop-down menus in Controls.
 
 ## Visualization 2: Co-Occurrence
 
