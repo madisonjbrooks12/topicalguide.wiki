@@ -68,7 +68,7 @@ Each view needs a `readableName` and a `shortName`. The `readableName` for the `
 
 ### Explanation of Calculation Algorithms
 
-I have come up with two different ways of calculating which topics are the "top" topics. I called the first way "Total Tokens." I simply go through the dataset and count all of the tokens that correspond to each topic. The more tokens the topic has, the higher on the list it will be.
+I have come up with two different ways of calculating which topics are the "top" topics. I call the first way "Total Tokens." I simply go through the dataset and count all of the tokens that correspond to each topic. The more tokens the topic has, the higher on the list it will be.
 
 Here is the actual code for populating and sorting the `totalData` object:
 
