@@ -38,9 +38,9 @@ Location of CSS: `topicalguide/visualize/static/styles/circle-styles.css`
 
 4. `topicArray` contains the numbers 1-100 for easy creation of the Number of Topics (`top-n`) control and Document Token Requirement (`document-token`) control.
 
-5. `numTopics` corresponds to the selection in the Number of Topics control. In `initialize()`, it is set to 20.
+5. `numTopics` corresponds to the selection in the Number of Topics control. In `initialize()`, it is set to 20, which is an arbitrary number that I found to be reasonable for most datasets.
 
-6. `numTokens` corresponds to the selection in the Document Token Requirement control. In `initialize()`, it is set to 50.
+6. `numTokens` corresponds to the selection in the Document Token Requirement control. In `initialize()`, it is set to 50, which is an arbitrary number that I found to be reasonable for most datasets.
 
 7. `calcTotal` corresponds to the Top Topics Calculation Method control. It is true if the switch is set to “Total Tokens,” false if it is set to “Average Percentage.”
 
