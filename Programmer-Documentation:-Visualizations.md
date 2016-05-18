@@ -30,7 +30,7 @@ Location of CSS: `topicalguide/visualize/static/styles/circle-styles.css`
 
 `CirclePackingView` contains seven global variables:
 
-1. `totalData` is the object that contains all topic info. Each child is a topic with a name and a total. The total is the number of tokens that belong to that topic in the entire dataset. `totalData` is populated and sorted in `render()`.
+1. `totalData` is the object that contains all topic info. It contains an array called "children." Each child is a topic with a name and a total. The total is the number of tokens that belong to that topic in the entire dataset. `totalData` is populated and sorted in `render()`.
 
 2. `percentageData` is similar to `totalData`. Each child is a topic with a name and a total, but the total is calculated differently. The total is the average percentage of the topic per document over all documents. `percentageData` is populated and sorted in `render()`.
 
