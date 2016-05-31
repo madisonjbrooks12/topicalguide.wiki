@@ -136,7 +136,8 @@ Here is the code for populating and sorting the `percentageData` object:
                       !== undefined) {
                     var docObj = {};
                     docObj.name = key;
-                    docObj.size = (documents[key].topics[j] / documents[key].metrics["Token Count"]) * 100;
+                    docObj.size = (documents[key].topics[j] / 
+                                   documents[key].metrics["Token Count"]) * 100;
                     newdata.children[j].children.push(docObj);
                     newdata.children[j].percentage += docObj.size / 100;
                 }
