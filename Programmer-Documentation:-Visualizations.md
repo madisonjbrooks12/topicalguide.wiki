@@ -10,9 +10,9 @@ Explanation of the visualizations created by Madison Nuss from Fall 2015 through
 
 ### Purpose and Desired Behavior of Visualization
 
-This visualization is meant to be an intuitive and quick way to see which topics are the most popular in the dataset and, secondly, to see which documents contain those topics. The outermost circles represent the topics. Their size should correspond to the topic's prevalence in the dataset. The inner, white circles represent the documents containing those topics. Their size should represent the number of tokens that correspond to the topic whose circle they reside in. Clicking on a topic circle should zoom in to that circle and display the titles of the document circles and the title of the topic above the topic circle. Clicking on a document circle (when zoomed in) should display that document below the visualization. When zoomed in, clicking on either the topic (darker teal) circle or the outer (lighter teal) circle should zoom all the way out.
+This visualization is meant to be an intuitive and quick way to see which topics are the most popular in the dataset and, secondly, to see which documents contain those topics. The outermost circles represent the topics. Their size should correspond to the topic's prevalence in the dataset. The inner, white circles represent the documents containing those topics. Each document circle's size should represent the prevalence of the topic, whose circle it resides in, within the document. Clicking on a topic circle should zoom in to that circle and display the titles of the document circles and the title of the topic above the topic circle. Clicking on a document circle (when zoomed in) should display that document below the visualization. When zoomed in, clicking on either the topic (darker teal) circle or the outer (lighter teal) circle should zoom all the way out.
 
-The controls change certain things about the visualization. "Number of Topics" changes how many top topics are shown in the visualization, i.e. how many darker teal circles there are. "Document Token Requirement" changes how many tokens--corresponding to the topic--the document must have in order to be included in the topic circle. (When the document token requirement is raised, fewer documents (white circles) appear in the visualization; when it is lowered, more documents appear.) The "Top Topics Calculation Method" switch changes the way topic prevalence is calculated. The two algorithms for calculating topic prevalence will be discussed later.
+The controls change certain things about the visualization. "Number of Topics" changes how many top topics are shown in the visualization, i.e. how many darker teal circles there are. "Documents Displayed Per Topic" changes how many documents are shown within each topic circle. The "Top Topics Calculation Method" switch changes the way topic prevalence is calculated. (It also changes how document circle sizes are calculated.) The two algorithms for calculating topic prevalence will be discussed later.
 
 Since the text in the visualization is so small (and I believe it needs to remain that small), the visualization should not shrink as the page shrinks. Instead, the controls should move above the visualization when the screen is too small to show them side-by-side. When the screen is large enough, the controls should appear to the right of the visualization to be consistent with the other visualizations on the site.
 
@@ -28,7 +28,7 @@ Location of CSS: `topicalguide/visualize/static/styles/circle-styles.css`
 
 `CirclePackingViewManager` contains the plot view (`CirclePackingView`) and the document info view (`SingleDocumentView`).
 
-`CirclePackingView` contains seven global variables:
+`CirclePackingView` contains eight global variables:
 
 1. `totalData` is the object that contains all topic info. It contains an array called "children." Each child is a topic with a name and a total. The total is the number of tokens that belong to that topic in the entire dataset. `totalData` is populated and sorted in `render()`.
 
@@ -36,13 +36,15 @@ Location of CSS: `topicalguide/visualize/static/styles/circle-styles.css`
 
 3. `displayData` is the current object that is displayed through the visualization. It becomes either `totalData` or `percentageData` based on which way the Top Topics Calculation Method (`calculation-control`) switch is selected.
 
-4. `topicArray` contains the numbers 1-100 for easy creation of the Number of Topics (`top-n`) control and Document Token Requirement (`document-token`) control.
+4. `topicArray` contains the integers from 1 through the number of topics in the current analysis. It is populated in `render()`. It is used for the Number of Topics control.
 
-5. `numTopics` corresponds to the selection in the Number of Topics control. In `initialize()`, it is set to 20, which is an arbitrary number that I found to be reasonable for most datasets.
+5. `documentArray` contains the integers from 1 through the number of documents in the current analysis. It is populated in `render()`. It is used for the Documents Displayed Per Topic control.
 
-6. `numTokens` corresponds to the selection in the Document Token Requirement control. In `initialize()`, it is set to 50, which is an arbitrary number that I found to be reasonable for most datasets.
+6. `numTopics` corresponds to the selection in the Number of Topics control. In `initialize()`, it is set to 20, which is an arbitrary number that I found to be reasonable for most datasets.
 
-7. `calcTotal` corresponds to the Top Topics Calculation Method control. It is true if the switch is set to “Total Tokens,” false if it is set to “Average Percentage.”
+7. `numDocuments` corresponds to the selection in the Documents Displayed Per Topic control. In `initialize()`, it is set to 10, which is an arbitrary number that I found to be reasonable for most datasets.
+
+8. `calcTotal` corresponds to the Top Topics Calculation Method control. It is true if the switch is set to “Total Tokens,” false if it is set to “Average Percentage.”
 
 Each view needs a `readableName` and a `shortName`. The `readableName` for the `CirclePackingView` is “Top Topics.” Its `shortName` is “circlepack.”
 
@@ -70,7 +72,7 @@ Each view needs a `readableName` and a `shortName`. The `readableName` for the `
 
 I have come up with two different ways of calculating which topics are the "top" topics. I call the first way "Total Tokens." I simply go through the dataset and count all of the tokens that correspond to each topic. The more tokens the topic has, the higher on the list it will be.
 
-Here is the actual code for populating and sorting the `totalData` object:
+Here is the code for populating and sorting the `totalData` object:
 
     //Populate totalData with all topic info
     self.totalData = (function() {
@@ -114,7 +116,7 @@ Here is the actual code for populating and sorting the `totalData` object:
 
 The second way is called "Average Percentage." For each topic, I go through every document in the dataset and calculate the percentage of that topic within that document. (The percentage is the number of tokens corresponding to that topic divided by the number of tokens in the entire document.) I add up these percentages for all of the documents. Once I am finished with that topic, I divide the summed percentage by the number of documents in the dataset. The higher a topic's average percentage, the higher on the list it will be.
 
-Here is the actual code for populating and sorting the `percentageData` object:
+Here is the code for populating and sorting the `percentageData` object:
 
     //Populate percentageData with all topic info
     self.percentageData = (function() {
@@ -134,10 +136,9 @@ Here is the actual code for populating and sorting the `percentageData` object:
                       !== undefined) {
                     var docObj = {};
                     docObj.name = key;
-                    docObj.size = documents[key].topics[j];
+                    docObj.size = (documents[key].topics[j] / documents[key].metrics["Token Count"]) * 100;
                     newdata.children[j].children.push(docObj);
-                    newdata.children[j].percentage += (docObj.size / 
-                      documents[key].metrics["Token Count"]);
+                    newdata.children[j].percentage += docObj.size / 100;
                 }
             }
         }
@@ -159,15 +160,14 @@ Here is the actual code for populating and sorting the `percentageData` object:
 
 ### Other Notes
 
-- I think "Document Token Requirement" will be confusing wording for users. "Document Word Requirement" is not much better. It would be good if a better title could be found for this control. It might even be worth it to change it to "Documents Shown Per Topic" and just put a set number of white circles within each topic circle (up to the number of documents that actually contain that topic).
-- Right now, the size of the outer circles does not correspond to the prevalence of the topics, but it should. Currently, they just become big enough to fit the document circles within them. The document circles' sizes correspond to how many tokens they have that correspond to the topic whose circle they are in. Their sizes are relative to ALL of the white circles in the entire visualization. The document (white) circles' sizes should instead be made relative only to the other document circles in their topic circle, and the topic circles's sizes should be made relative to all of the other topic circles. In other words, the document circles are controlling the sizes of the outer circles, when it should be the other way around.
-- When zoomed in to a topic circle, it might be considerate to place the title of the topic somewhere visible (above the circle or something similar).
+- Right now, the size of the outer circles does not correspond to the prevalence of the topics, but it should. The online example simply creates the sizes of outer circles based on the sizes of their children, but that does not work for this visualization. Currently, in the d3.layout.pack.value function, I divide the document circles' values by their topic's position (e.g. if the topic were the fifth most prevalent topic, each of the topic's document values would be divided by 5). This works fairly well, but it still does not guarantee that the topic circles will be in the correct order in all datasets.
+- The visualization determines the sizes of the leaf (white) circles through the override of the d3.layout.pack().value() function. I override this function in `renderChart()`. The function's parameter, d, is a document from the displayData object (i.e. a topic's child).
+- When zoomed in to a topic circle, it would be helpful to place the title of the topic somewhere visible (above the circle or something similar).
 - Sliders (similar to the one under the pie chart in Single Document View) might be better input media than drop-down menus for the first two controls.
 
 ### To-Do
 
-- **Topic circles’ sizes should represent topic prominence (numbers should not be needed).**
-- "Document Token Requirement" wording should be rethought
+- **Topic circles’ sizes should represent topic prominence.**
 - The title of the topic should be placed visibly when zoomed in to a topic circle.
 - Sliders should replace the drop-down menus in Controls.
 
